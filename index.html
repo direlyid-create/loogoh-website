@@ -569,18 +569,18 @@
       <!-- Form Login -->
       <form class="auth-form" id="form-login">
         <div class="form-group">
-          <label for="login-name"><i class="fa-solid fa-user"></i> Nama Akun / Email</label>
-          <input type="text" id="login-name" class="form-input" placeholder="Masukkan nama atau email Anda" required>
+          <label for="login-email"><i class="fa-solid fa-envelope"></i> Email</label>
+          <input type="email" id="login-email" class="form-input" placeholder="Masukkan email Anda" required>
         </div>
 
         <div class="form-group">
-          <label for="login-password"><i class="fa-solid fa-lock"></i> Password Angka (Maks 8 Digit)</label>
+          <label for="login-password"><i class="fa-solid fa-lock"></i> Password Angka (Min 6, Maks 8 Digit)</label>
           <input type="password" id="login-password" class="form-input" placeholder="Masukkan password angka"
             inputmode="numeric" maxlength="8" required>
         </div>
 
         <button type="submit" class="btn btn-primary btn-full btn-lg">
-          <span>Masuk & Mulai Belajar</span>
+          <span>Masuk &amp; Mulai Belajar</span>
           <i class="fa-solid fa-arrow-right"></i>
         </button>
       </form>
@@ -588,20 +588,25 @@
       <!-- Form Registrasi -->
       <form class="auth-form hidden" id="form-register">
         <div class="form-group">
-          <label for="reg-name"><i class="fa-solid fa-user"></i> Nama Lengkap / Bebas</label>
+          <label for="reg-name"><i class="fa-solid fa-user"></i> Nama Lengkap</label>
           <input type="text" id="reg-name" class="form-input" placeholder="Contoh: Ahmad Farhan" required>
           <small class="form-hint">Dapat diisi nama apapun sesuai keinginan Anda.</small>
         </div>
 
         <div class="form-group">
-          <label for="reg-password"><i class="fa-solid fa-key"></i> Password Angka Bebas (Maks 8 Angka)</label>
-          <input type="password" id="reg-password" class="form-input" placeholder="Contoh: 12345678" inputmode="numeric"
+          <label for="reg-email"><i class="fa-solid fa-envelope"></i> Email</label>
+          <input type="email" id="reg-email" class="form-input" placeholder="Contoh: ahmad@gmail.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password"><i class="fa-solid fa-key"></i> Password Angka (Min 6, Maks 8 Angka)</label>
+          <input type="password" id="reg-password" class="form-input" placeholder="Contoh: 123456" inputmode="numeric"
             maxlength="8" required>
-          <small class="form-hint">Hanya berisi angka bebas hingga 8 digit.</small>
+          <small class="form-hint">Hanya berisi angka, minimal 6 digit hingga 8 digit.</small>
         </div>
 
         <button type="submit" class="btn btn-primary btn-full btn-lg">
-          <span>Buat Akun & Langsung Belajar</span>
+          <span>Buat Akun &amp; Langsung Belajar</span>
           <i class="fa-solid fa-check"></i>
         </button>
       </form>
@@ -700,6 +705,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <!-- JS Script -->
   <script src="app.js"></script>

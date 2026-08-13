@@ -5,35 +5,30 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
-  // 1. STATE & STORAGE MANAGEMENT
+  // 1. SUPABASE INITIALIZATION & AUTH STATE
   // ==========================================
-  const STORAGE_USERS_KEY = 'loogoh_users';
-  const STORAGE_CURRENT_USER_KEY = 'loogoh_current_user';
+  const SUPABASE_URL = 'https://abtkmqwvsjqxpvwuqxjd.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFidGttcXd2c2pxeHB2d3VxeGpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY2MjkyNjIsImV4cCI6MjEwMjIwNTI2Mn0.HeJ7jKADriFLb8vPjpNhMtzDtI0YmNXGDmnhxP1irdI';
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  function getUsers() {
-    const data = localStorage.getItem(STORAGE_USERS_KEY);
-    return data ? JSON.parse(data) : [];
-  }
-
-  function saveUser(user) {
-    const users = getUsers();
-    users.push(user);
-    localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
-  }
+  let currentLoggedInUser = null;
 
   function getCurrentUser() {
-    const data = localStorage.getItem(STORAGE_CURRENT_USER_KEY);
-    return data ? JSON.parse(data) : null;
+    return currentLoggedInUser;
   }
 
-  function setCurrentUser(user) {
-    if (user) {
-      localStorage.setItem(STORAGE_CURRENT_USER_KEY, JSON.stringify(user));
+  // Pantau perubahan status login secara real-time
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (session && session.user) {
+      currentLoggedInUser = {
+        name: session.user.user_metadata?.name || session.user.email.split('@')[0],
+        email: session.user.email
+      };
     } else {
-      localStorage.removeItem(STORAGE_CURRENT_USER_KEY);
+      currentLoggedInUser = null;
     }
     updateNavbarUserState();
-  }
+  });
 
   // ==========================================
   // 2. DATA CONTENT KELAS PEMULA (5 LEVEL)
@@ -263,8 +258,8 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
 
-      document.getElementById('btn-logout').addEventListener('click', () => {
-        setCurrentUser(null);
+      document.getElementById('btn-logout').addEventListener('click', async () => {
+        await supabaseClient.auth.signOut();
         alert('Anda telah berhasil keluar dari akun.');
       });
     } else {
@@ -280,7 +275,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  updateNavbarUserState();
+  // Cek sesi login saat halaman pertama kali dibuka
+  supabaseClient.auth.getSession().then(({ data: { session } }) => {
+    if (session && session.user) {
+      currentLoggedInUser = {
+        name: session.user.user_metadata?.name || session.user.email.split('@')[0],
+        email: session.user.email
+      };
+    }
+    updateNavbarUserState();
+  });
 
   // ==========================================
   // 5. AUTH MODAL CONTROLS
@@ -335,46 +339,60 @@ document.addEventListener('DOMContentLoaded', () => {
   if (tabBtnRegister) tabBtnRegister.addEventListener('click', () => switchAuthTab('register'));
 
   if (formRegister) {
-    formRegister.addEventListener('submit', (e) => {
+    formRegister.addEventListener('submit', async (e) => {
       e.preventDefault();
       const nameInput = document.getElementById('reg-name').value.trim();
+      const emailInput = document.getElementById('reg-email').value.trim();
       const passwordInput = document.getElementById('reg-password').value.trim();
 
-      if (!nameInput) { showAuthAlert('Nama akun tidak boleh kosong!', 'error'); return; }
+      if (!nameInput) { showAuthAlert('Nama tidak boleh kosong!', 'error'); return; }
+      if (!emailInput) { showAuthAlert('Email tidak boleh kosong!', 'error'); return; }
       if (!/^\d+$/.test(passwordInput)) { showAuthAlert('Password harus berisi angka saja!', 'error'); return; }
-      if (passwordInput.length > 8) { showAuthAlert('Password angka maksimal 8 digit!', 'error'); return; }
+      if (passwordInput.length < 6) { showAuthAlert('Password minimal 6 digit angka!', 'error'); return; }
+      if (passwordInput.length > 8) { showAuthAlert('Password maksimal 8 digit angka!', 'error'); return; }
 
-      const newUser = { name: nameInput, password: passwordInput, createdAt: new Date().toISOString() };
-      saveUser(newUser);
-      setCurrentUser(newUser);
+      showAuthAlert('Sedang membuat akun...', 'success');
 
-      showAuthAlert('Akun berhasil dibuat! Anda otomatis masuk.', 'success');
-      setTimeout(() => {
-        closeAuthModal();
-        openClassroomModal('pemula');
-      }, 1000);
+      const { data, error } = await supabaseClient.auth.signUp({
+        email: emailInput,
+        password: passwordInput,
+        options: { data: { name: nameInput } }
+      });
+
+      if (error) {
+        showAuthAlert('Gagal: ' + error.message, 'error');
+      } else {
+        currentLoggedInUser = { name: nameInput, email: emailInput };
+        showAuthAlert('Akun berhasil dibuat! Anda otomatis masuk.', 'success');
+        setTimeout(() => {
+          closeAuthModal();
+          openClassroomModal('pemula');
+        }, 1000);
+      }
     });
   }
 
   if (formLogin) {
-    formLogin.addEventListener('submit', (e) => {
+    formLogin.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const loginName = document.getElementById('login-name').value.trim();
+      const loginEmail = document.getElementById('login-email').value.trim();
       const loginPassword = document.getElementById('login-password').value.trim();
 
-      const users = getUsers();
-      const foundUser = users.find(u => u.name.toLowerCase() === loginName.toLowerCase() && u.password === loginPassword);
+      showAuthAlert('Sedang masuk...', 'success');
 
-      if (foundUser) {
-        setCurrentUser(foundUser);
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: loginEmail,
+        password: loginPassword,
+      });
+
+      if (error) {
+        showAuthAlert('Email atau password salah!', 'error');
+      } else {
         showAuthAlert('Login Berhasil!', 'success');
         setTimeout(() => {
           closeAuthModal();
           openClassroomModal('pemula');
         }, 800);
-      } else {
-        if (users.length === 0) showAuthAlert('Belum ada akun terdaftar. Silakan pilih tab "Buat Akun Baru" di atas.', 'error');
-        else showAuthAlert('Nama akun atau password angka salah!', 'error');
       }
     });
   }
