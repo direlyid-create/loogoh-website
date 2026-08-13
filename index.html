@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loogoh — Belajar Bahasa Arab Fleksibel & Interaktif</title>
+  <meta name="description"
+    content="Platform belajar bahasa Arab gratis, fleksibel, dan efisien dengan materi bertingkat, ilustrasi kosakata menarik, dan percakapan harian.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Header / Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo" id="brand-logo">
+        <div class="logo-icon">
+          <span>لـ</span>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">Loogoh</span>
+          <span class="brand-arabic">لُغَة</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#tentang" class="nav-link">Tentang</a></li>
+          <li class="nav-item"><a href="#keunggulan" class="nav-link">Keunggulan</a></li>
+          <li class="nav-item"><a href="#kelas" class="nav-link">Pilihan Kelas</a></li>
+          <li class="nav-item"><a href="#preview" class="nav-link">Preview Materi</a></li>
+          <li class="nav-item"><a href="#cara-belajar" class="nav-link">Cara Belajar</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Default State: Tombol Masuk / Logged in State: User Profile Container -->
+        <div id="nav-user-area">
+          <button class="btn btn-outline" id="btn-login-nav">
+            <i class="fa-solid fa-right-to-bracket"></i> Masuk
+          </button>
+        </div>
+        <a href="#kelas" class="btn btn-primary btn-cta-trigger" id="btn-cta-nav">Mulai Belajar</a>
+        <button class="hamburger-menu" id="hamburger-menu" aria-label="Buka Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Platform Pembelajaran Bahasa Arab Mandiri</span>
+        </div>
+        <h1 class="hero-title">
+          Kuasai Bahasa Arab <br>
+          <span class="highlight-text">Mudah, Fleksibel & Seru</span>
+        </h1>
+        <p class="hero-description">
+          Belajar bahasa Arab kapan saja dan di mana saja. Dilengkapi materi bertingkat, ilustrasi kosakata visual yang
+          mudah diingat, serta panduan percakapan praktis sehari-hari.
+        </p>
+
+        <div class="hero-cta-group">
+          <button class="btn btn-primary btn-lg btn-cta-trigger" id="btn-hero-cta">
+            <span>Mulai Belajar Gratis</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <a href="#preview" class="btn btn-secondary btn-lg" id="btn-hero-preview">
+            <i class="fa-solid fa-circle-play"></i>
+            <span>Lihat Preview</span>
+          </a>
+        </div>
+
+        <div class="hero-features-list">
+          <div class="feature-tag">
+            <i class="fa-solid fa-check-circle"></i>
+            <span>100% Gratis</span>
+          </div>
+          <div class="feature-tag">
+            <i class="fa-solid fa-check-circle"></i>
+            <span>Materi Bertingkat</span>
+          </div>
+          <div class="feature-tag">
+            <i class="fa-solid fa-check-circle"></i>
+            <span>Visual Ilustrasi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-card-wrapper">
+          <div class="hero-image-box">
+            <img src="assets/hero_illustration.png" alt="Ilustrasi Belajar Bahasa Arab Loogoh" class="hero-img">
+          </div>
+
+          <div class="floating-badge badge-top-right">
+            <div class="badge-icon bg-emerald">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div class="badge-text">
+              <strong>+100 Kosakata</strong>
+              <small>Berilustrasi Visual</small>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-bottom-left">
+            <div class="badge-icon bg-amber">
+              <i class="fa-solid fa-comments"></i>
+            </div>
+            <div class="badge-text">
+              <span class="arabic-sample">السَّلَامُ عَلَيْكُمْ</span>
+              <small>Percakapan Harian</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: TENTANG LOOGOH -->
+  <section class="section tentang-section" id="tentang">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle">Mengenal Loogoh</span>
+        <h2 class="section-title">Tentang Loogoh</h2>
+        <div class="slogan-badge">
+          <i class="fa-solid fa-quote-left"></i>
+          <span>"Belajar Bahasa Arab, Mudah Kapan Saja."</span>
+          <i class="fa-solid fa-quote-right"></i>
+        </div>
+      </div>
+
+      <!-- Deskripsi Utama (3 Paragraf) -->
+      <div class="tentang-content-box">
+        <p class="tentang-paragraph">
+          <strong>Loogoh</strong> adalah platform pembelajaran bahasa Arab berbasis web yang dirancang untuk membantu
+          siapa saja belajar bahasa Arab dengan lebih mudah, fleksibel, dan menyenangkan. Loogoh hadir sebagai solusi
+          bagi mereka yang memiliki keterbatasan waktu dan tempat untuk mengikuti pembelajaran secara langsung.
+        </p>
+        <p class="tentang-paragraph">
+          Melalui materi yang disusun secara bertahap, mulai dari tingkat <strong>Pemula</strong>,
+          <strong>Menengah</strong>, hingga <strong>Lanjutan</strong>, pengguna dapat mempelajari kosakata, ungkapan,
+          dan percakapan sehari-hari sesuai dengan kemampuan mereka. Setiap materi disajikan dengan tampilan yang
+          sederhana, ilustrasi yang menarik, dan alur pembelajaran yang mudah dipahami sehingga proses belajar menjadi
+          lebih efektif.
+        </p>
+        <p class="tentang-paragraph">
+          Loogoh percaya bahwa belajar bahasa Arab tidak harus rumit. Dengan akses melalui browser, pengguna dapat
+          belajar kapan saja dan di mana saja sesuai dengan waktu yang mereka miliki. Tujuan utama Loogoh adalah
+          membantu pengguna membangun kebiasaan belajar yang konsisten, memperkaya kosakata, memahami percakapan
+          sehari-hari, dan meningkatkan kepercayaan diri dalam menggunakan bahasa Arab.
+        </p>
+      </div>
+
+      <!-- Grid Visi & Misi -->
+      <div class="visi-misi-grid">
+        <div class="visi-card">
+          <div class="card-icon-wrapper bg-emerald-light">
+            <i class="fa-solid fa-eye"></i>
+          </div>
+          <h3 class="card-heading">Visi</h3>
+          <p class="card-text">
+            Menjadi platform pembelajaran bahasa Arab yang mudah diakses, menarik, dan efektif sehingga mampu membantu
+            lebih banyak orang mempelajari bahasa Arab tanpa terhalang oleh waktu maupun tempat.
+          </p>
+        </div>
+
+        <div class="misi-card">
+          <div class="card-icon-wrapper bg-amber-light">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+          <h3 class="card-heading">Misi</h3>
+          <ul class="misi-list">
+            <li>
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Menyediakan pembelajaran bahasa Arab yang sederhana dan mudah dipahami.</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Menyusun materi secara bertahap sesuai tingkat kemampuan pengguna.</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Menghadirkan pengalaman belajar yang menarik melalui ilustrasi dan tampilan yang ramah
+                pengguna.</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Membantu pengguna menguasai kosakata dan percakapan sehari-hari secara bertahap.</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Mendorong kebiasaan belajar yang konsisten melalui akses yang fleksibel kapan saja dan di mana
+                saja.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Nilai-Nilai Loogoh -->
+      <div class="nilai-section">
+        <h3 class="nilai-title text-center">Nilai-Nilai Loogoh</h3>
+        <div class="nilai-grid">
+          <div class="nilai-card">
+            <div class="nilai-icon"><i class="fa-solid fa-laptop-code"></i></div>
+            <h4>Mudah Diakses</h4>
+            <p>Belajar dapat dilakukan dari berbagai perangkat melalui web.</p>
+          </div>
+          <div class="nilai-card">
+            <div class="nilai-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h4>Efektif</h4>
+            <p>Materi disusun secara terstruktur agar mudah dipelajari dan dipahami.</p>
+          </div>
+          <div class="nilai-card">
+            <div class="nilai-icon"><i class="fa-solid fa-face-smile"></i></div>
+            <h4>Menyenangkan</h4>
+            <p>Ilustrasi dan tampilan yang menarik membuat proses belajar terasa lebih nyaman.</p>
+          </div>
+          <div class="nilai-card">
+            <div class="nilai-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h4>Bertahap</h4>
+            <p>Pengguna belajar sesuai tingkat kemampuan, dari dasar hingga lanjutan.</p>
+          </div>
+          <div class="nilai-card">
+            <div class="nilai-icon"><i class="fa-solid fa-seedling"></i></div>
+            <h4>Bermanfaat</h4>
+            <p>Fokus pada kemampuan yang dapat langsung diterapkan, seperti kosakata dan percakapan sehari-hari.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: KEUNGGULAN -->
+  <section class="section keunggulan-section bg-light" id="keunggulan">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle">Mengapa Memilih Kami</span>
+        <h2 class="section-title">Keunggulan Loogoh</h2>
+        <p class="section-desc">Nikmati kemudahan belajar bahasa Arab dengan beragam fitur unggulan yang dirancang
+          khusus untuk kenyamanan Anda.</p>
+      </div>
+
+      <div class="keunggulan-grid">
+        <div class="keunggulan-card">
+          <div class="k-icon bg-emerald-light"><i class="fa-solid fa-clock"></i></div>
+          <h3>Belajar Fleksibel</h3>
+          <p>Akses materi kapan pun dan di mana pun sesuai dengan ritme dan waktu luang Anda.</p>
+        </div>
+        <div class="keunggulan-card">
+          <div class="k-icon bg-emerald-light"><i class="fa-solid fa-stairs"></i></div>
+          <h3>Materi Bertingkat</h3>
+          <p>Disusun sistematis dari level Pemula, Menengah, hingga Lanjutan agar pembelajaran bertahap.</p>
+        </div>
+        <div class="keunggulan-card">
+          <div class="k-icon bg-amber-light"><i class="fa-solid fa-image"></i></div>
+          <h3>Ilustrasi Menarik</h3>
+          <p>Setiap kosakata dilengkapi visual ilustrasi yang mempermudah ingatan dan daya hafal.</p>
+        </div>
+        <div class="keunggulan-card">
+          <div class="k-icon bg-emerald-light"><i class="fa-solid fa-lightbulb"></i></div>
+          <h3>Mudah Dipahami</h3>
+          <p>Bahasa penjelasan yang sederhana tanpa istilah tata bahasa yang membingungkan bagi pemula.</p>
+        </div>
+        <div class="keunggulan-card">
+          <div class="k-icon bg-amber-light"><i class="fa-solid fa-gift"></i></div>
+          <h3>Gratis Memulai</h3>
+          <p>Mulai pembelajaran dasar tanpa biaya tersembunyi untuk membangun kebiasaan belajar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: PILIHAN KELAS -->
+  <section class="section kelas-section" id="kelas">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle">Tingkat Pembelajaran</span>
+        <h2 class="section-title">Pilihan Kelas</h2>
+        <p class="section-desc">Pilih kelas yang sesuai dengan tingkat kemampuan dan target belajar Anda saat ini.</p>
+      </div>
+
+      <div class="kelas-grid">
+        <!-- Kartu Pemula -->
+        <div class="kelas-card border-pemula">
+          <div>
+            <div class="kelas-badge bg-pemula">Tingkat Dasar — 5 Level</div>
+            <div class="kelas-header">
+              <div class="kelas-icon"><i class="fa-solid fa-seedling"></i></div>
+              <h3>Pemula</h3>
+              <span class="arabic-sub">المُبْتَدِئ</span>
+            </div>
+            <p class="kelas-text">Terdiri dari 5 Level materi bertahap (Kosakata Sehari-hari, Hiwar Perkenalan,
+              Asal/Hobi/Umur) + Ujian Evaluasi 10 Soal.</p>
+            <ul class="kelas-features">
+              <li><i class="fa-solid fa-check"></i> Level 1: Kosakata Sehari-hari</li>
+              <li><i class="fa-solid fa-check"></i> Level 2: Hiwar Perkenalan</li>
+              <li><i class="fa-solid fa-check"></i> Level 3: Kosakata Lanjutan 1</li>
+              <li><i class="fa-solid fa-check"></i> Level 4: Hiwar Asal, Hobi & Umur</li>
+              <li><i class="fa-solid fa-check"></i> Level 5: Kosakata Lanjutan 2</li>
+              <li><i class="fa-solid fa-star" style="color: var(--accent-500);"></i> <strong>Ujian Evaluasi (10 Soal
+                  PG)</strong></li>
+            </ul>
+          </div>
+
+          <div class="kelas-action-buttons">
+            <button class="btn btn-primary btn-full btn-start-class btn-cta-trigger" data-level="pemula">
+              <i class="fa-solid fa-book-open"></i> Mulai Kelas Pemula
+            </button>
+            <button class="btn btn-accent btn-full btn-exam-trigger" style="margin-top: 10px;" data-action="exam">
+              <i class="fa-solid fa-clipboard-question"></i> Ikuti Ujian Evaluasi Pemula
+            </button>
+          </div>
+        </div>
+
+        <!-- Kartu Menengah -->
+        <div class="kelas-card border-menengah popular-card">
+          <div>
+            <div class="popular-ribbon">Terpopuler</div>
+            <div class="kelas-badge bg-menengah">Tingkat Sedang</div>
+            <div class="kelas-header">
+              <div class="kelas-icon"><i class="fa-solid fa-tree"></i></div>
+              <h3>Menengah</h3>
+              <span class="arabic-sub">المُتَوَسِّط</span>
+            </div>
+            <p class="kelas-text">Untuk Anda yang sudah paham dasar. Fokus pada struktur kalimat sederhana dan
+              percakapan di tempat umum.</p>
+            <ul class="kelas-features">
+              <li><i class="fa-solid fa-check"></i> Percakapan Pasar & Sekolah</li>
+              <li><i class="fa-solid fa-check"></i> Kalimat Sederhana</li>
+              <li><i class="fa-solid fa-check"></i> Latihan Hafalan Ilustrasi</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary btn-full btn-start-class btn-cta-trigger" data-level="menengah">Mulai Kelas
+            Menengah</button>
+        </div>
+
+        <!-- Kartu Lanjutan -->
+        <div class="kelas-card border-lanjutan">
+          <div>
+            <div class="kelas-badge bg-lanjutan">Tingkat Mahir</div>
+            <div class="kelas-header">
+              <div class="kelas-icon"><i class="fa-solid fa-mountain"></i></div>
+              <h3>Lanjutan</h3>
+              <span class="arabic-sub">المُتَقَدِّم</span>
+            </div>
+            <p class="kelas-text">Memperdalam pemahaman ungkapan kompleks, diskusi topik harian, serta bacaan teks
+              pendek.</p>
+            <ul class="kelas-features">
+              <li><i class="fa-solid fa-check"></i> Ungkapan Kompleks</li>
+              <li><i class="fa-solid fa-check"></i> Teks Bacaan Singkat</li>
+              <li><i class="fa-solid fa-check"></i> Percakapan Tematik</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary btn-full btn-start-class btn-cta-trigger" data-level="lanjutan">Mulai Kelas
+            Lanjutan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: PREVIEW MATERI -->
+  <section class="section preview-section bg-light" id="preview">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle">Contoh Modul Belajar</span>
+        <h2 class="section-title">Preview Materi</h2>
+        <p class="section-desc">Lihat bagaimana materi disajikan secara visual, sederhana, dan langsung dapat
+          dipraktikkan.</p>
+      </div>
+
+      <div class="preview-box">
+        <div class="preview-tabs">
+          <button class="preview-tab active" data-tab="kosakata"><i class="fa-solid fa-book"></i> Kosakata
+            (Mufradat)</button>
+          <button class="preview-tab" data-tab="percakapan"><i class="fa-solid fa-comments"></i> Percakapan
+            (Hiwar)</button>
+        </div>
+
+        <div class="preview-content-wrapper">
+          <!-- Tab Kosakata -->
+          <div class="tab-pane active" id="tab-kosakata">
+            <div class="vocabulary-card-preview">
+              <div class="vocab-visual">
+                <div class="vocab-img-placeholder">
+                  <i class="fa-solid fa-book-bookmark"></i>
+                </div>
+              </div>
+              <div class="vocab-details">
+                <span class="vocab-tag">Level Pemula — Sekolah</span>
+                <h3 class="arabic-word">كِتَابٌ</h3>
+                <p class="transliteration">Kitaabun</p>
+                <div class="meaning-box">
+                  <strong>Arti:</strong> Buku
+                </div>
+                <div class="example-box">
+                  <small>Contoh Kalimat:</small>
+                  <p class="arabic-sentence">هَذَا كِتَابٌ جَدِيدٌ</p>
+                  <p class="sentence-translation">"Ini adalah buku baru."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Percakapan -->
+          <div class="tab-pane" id="tab-percakapan">
+            <div class="dialogue-box-preview">
+              <div class="dialogue-header">
+                <h4>Percakapan Perkenalan Singkat (التَّعَارُف)</h4>
+              </div>
+              <div class="dialogue-bubbles">
+                <div class="bubble bubble-left">
+                  <div class="speaker-name">Ahmad</div>
+                  <p class="arabic-text">السَّلَامُ عَلَيْكُمْ، مَا اسْمُكَ؟</p>
+                  <small class="trans">"Assalamu'alaikum, siapa namamu?"</small>
+                </div>
+                <div class="bubble bubble-right">
+                  <div class="speaker-name">Faisal</div>
+                  <p class="arabic-text">وَعَلَيْكُمُ السَّلَامُ، اسْمِي فَيْصَل.</p>
+                  <small class="trans">"Wa'alaikumussalam, namaku Faisal."</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: CARA BELAJAR -->
+  <section class="section cara-section" id="cara-belajar">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-subtitle">Alur Mudah</span>
+        <h2 class="section-title">Cara Belajar di Loogoh</h2>
+        <p class="section-desc">Hanya dalam 5 langkah sederhana untuk memulai perjalanan belajar bahasa Arab Anda.</p>
+      </div>
+
+      <div class="steps-timeline">
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Masuk / Login</h4>
+            <p>Buka akun sederhana Anda untuk mengakses seluruh materi.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Pilih Kelas</h4>
+            <p>Tentukan level yang sesuai (Pemula, Menengah, atau Lanjutan).</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Pelajari Kosakata</h4>
+            <p>Hafal kosakata harian yang dilengkapi ilustrasi visual.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>Pelajari Percakapan</h4>
+            <p>Praktikkan ungkapan percakapan sehari-hari secara bertahap.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <h4>Ulangi Materi</h4>
+            <p>Review kembali materi kapan saja untuk konsistensi hafalan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <div class="logo-icon"><span>لـ</span></div>
+          <div class="logo-text">
+            <span class="brand-name text-white">Loogoh</span>
+            <span class="brand-arabic text-emerald">لُغَة</span>
+          </div>
+        </div>
+        <p class="footer-tagline">Belajar Bahasa Arab, Mudah Kapan Saja.</p>
+        <p class="footer-subtext">Platform pembelajaran bahasa Arab berbasis web yang fleksibel, terstruktur, dan
+          berilustrasi.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="#hero">Beranda</a></li>
+            <li><a href="#tentang">Tentang Loogoh</a></li>
+            <li><a href="#keunggulan">Keunggulan</a></li>
+            <li><a href="#kelas">Pilihan Kelas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Pembelajaran</h4>
+          <ul>
+            <li><a href="#kelas">Kelas Pemula</a></li>
+            <li><a href="#kelas">Kelas Menengah</a></li>
+            <li><a href="#kelas">Kelas Lanjutan</a></li>
+            <li><a href="#preview">Preview Materi</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak & Hak Cipta</h4>
+          <p><i class="fa-solid fa-envelope"></i> info@loogoh.com</p>
+          <p><i class="fa-solid fa-globe"></i> www.loogoh.com</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom text-center">
+      <p>&copy; 2026 Loogoh. Hak Cipta Dilindungi Undang-Undang.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL AUTENTIKASI (LOGIN & REGISTRASI) -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="btn-close-modal" aria-label="Tutup Modal">&times;</button>
+
+      <div class="modal-header text-center">
+        <div class="logo-icon modal-logo">
+          <span>لـ</span>
+        </div>
+        <h3 class="modal-title" id="modal-title">Masuk ke Loogoh</h3>
+        <p class="modal-subtitle" id="modal-subtitle">Silakan login atau buat akun untuk mulai belajar.</p>
+      </div>
+
+      <!-- Tab Switcher (Masuk vs Daftar) -->
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tab-btn-login"><i class="fa-solid fa-right-to-bracket"></i>
+          Masuk</button>
+        <button class="auth-tab-btn" id="tab-btn-register"><i class="fa-solid fa-user-plus"></i> Buat Akun Baru</button>
+      </div>
+
+      <!-- Alert Notification -->
+      <div class="auth-alert hidden" id="auth-alert"></div>
+
+      <!-- Form Login -->
+      <form class="auth-form" id="form-login">
+        <div class="form-group">
+          <label for="login-name"><i class="fa-solid fa-user"></i> Nama Akun / Email</label>
+          <input type="text" id="login-name" class="form-input" placeholder="Masukkan nama atau email Anda" required>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password"><i class="fa-solid fa-lock"></i> Password Angka (Maks 8 Digit)</label>
+          <input type="password" id="login-password" class="form-input" placeholder="Masukkan password angka"
+            inputmode="numeric" maxlength="8" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          <span>Masuk & Mulai Belajar</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <!-- Form Registrasi -->
+      <form class="auth-form hidden" id="form-register">
+        <div class="form-group">
+          <label for="reg-name"><i class="fa-solid fa-user"></i> Nama Lengkap / Bebas</label>
+          <input type="text" id="reg-name" class="form-input" placeholder="Contoh: Ahmad Farhan" required>
+          <small class="form-hint">Dapat diisi nama apapun sesuai keinginan Anda.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password"><i class="fa-solid fa-key"></i> Password Angka Bebas (Maks 8 Angka)</label>
+          <input type="password" id="reg-password" class="form-input" placeholder="Contoh: 12345678" inputmode="numeric"
+            maxlength="8" required>
+          <small class="form-hint">Hanya berisi angka bebas hingga 8 digit.</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          <span>Buat Akun & Langsung Belajar</span>
+          <i class="fa-solid fa-check"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL / VIEW RUANG KELAS PEMULA (5 LEVEL + UJIAN 10 SOAL) -->
+  <div class="modal-overlay" id="classroom-modal">
+    <div class="classroom-container">
+      <!-- Classroom Topbar -->
+      <div class="classroom-topbar">
+        <div class="classroom-title">
+          <span class="badge-pemula-small"><i class="fa-solid fa-graduation-cap"></i> Kelas Pemula</span>
+          <h3 id="current-level-heading">Level 1: Kosakata Sehari-hari</h3>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btn-close-classroom"
+          style="color: #ffffff; border-color: rgba(255,255,255,0.4);">
+          <i class="fa-solid fa-xmark"></i> Keluar Kelas
+        </button>
+      </div>
+
+      <!-- Classroom Body Grid (Sidebar Nav + Content View) -->
+      <div class="classroom-body">
+        <!-- Sidebar Navigation 5 Level + Ujian -->
+        <aside class="classroom-sidebar">
+          <h4 class="sidebar-title">Modul Pembelajaran</h4>
+          <ul class="level-menu-list">
+            <li class="level-menu-item active" data-level="1">
+              <span class="level-num">1</span>
+              <div class="level-info">
+                <strong>Level 1</strong>
+                <small>Kosakata Sehari-hari</small>
+              </div>
+            </li>
+            <li class="level-menu-item" data-level="2">
+              <span class="level-num">2</span>
+              <div class="level-info">
+                <strong>Level 2</strong>
+                <small>Hiwar (Perkenalan)</small>
+              </div>
+            </li>
+            <li class="level-menu-item" data-level="3">
+              <span class="level-num">3</span>
+              <div class="level-info">
+                <strong>Level 3</strong>
+                <small>Kosakata Lanjutan 1</small>
+              </div>
+            </li>
+            <li class="level-menu-item" data-level="4">
+              <span class="level-num">4</span>
+              <div class="level-info">
+                <strong>Level 4</strong>
+                <small>Hiwar (Asal/Hobi/Umur)</small>
+              </div>
+            </li>
+            <li class="level-menu-item" data-level="5">
+              <span class="level-num">5</span>
+              <div class="level-info">
+                <strong>Level 5</strong>
+                <small>Kosakata Lanjutan 2</small>
+              </div>
+            </li>
+
+            <!-- MENU OPSI UJIAN EVALUASI (Menu Ke-6 di Sidebar) -->
+            <li class="level-menu-item exam-menu-item" data-level="exam" id="sidebar-menu-exam"
+              style="background-color: #FEF3C7; border-color: var(--accent-500);">
+              <span class="level-num" style="background-color: var(--accent-500); color: #ffffff;"><i
+                  class="fa-solid fa-clipboard-question"></i></span>
+              <div class="level-info">
+                <strong style="color: var(--accent-600);">Ujian Evaluasi</strong>
+                <small style="color: #92400E;">10 Soal Pilihan Ganda</small>
+              </div>
+            </li>
+          </ul>
+
+          <div class="sidebar-exam-box">
+            <button class="btn btn-accent btn-full btn-trigger-exam-direct" id="btn-start-exam">
+              <i class="fa-solid fa-clipboard-question"></i>
+              <span>Mulai Ujian Evaluasi</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="classroom-content">
+          <!-- Area View Level Pembelajaran (Materi) -->
+          <div id="materi-display-area">
+            <!-- Content Injected via JS -->
+          </div>
+
+          <!-- Area View Ujian Evaluasi (Quiz View) -->
+          <div id="exam-display-area" class="hidden">
+            <!-- Quiz Injected via JS -->
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Script -->
+  <script src="app.js"></script>
+</body>
+
+</html>
